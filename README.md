@@ -40,7 +40,9 @@ You need Docker Desktop with Linux containers enabled. From the repository root,
 docker compose up --build -d
 ```
 
-The first start builds the backend and frontend, starts PostgreSQL and Redis, applies Alembic migrations, and opens the console.
+On the first run, Compose builds the backend and frontend and starts PostgreSQL and Redis. The backend applies Alembic migrations before serving requests.
+
+Run `docker compose ps` to check startup progress. Once `backend` and `frontend` are healthy, open [the web console](http://localhost:8080) in your browser.
 
 | Open | Address |
 | --- | --- |
