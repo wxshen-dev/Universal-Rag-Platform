@@ -83,13 +83,17 @@ alembic upgrade head
 uvicorn app.main:app --reload --host 127.0.0.1 --port 18080
 ```
 
-In a second terminal:
+For local frontend development, use Node.js 22.13 or later in the 22.x series with npm. This matches the major version in `frontend/Dockerfile` and satisfies the Vite and ESLint requirements in `frontend/package-lock.json`.
+
+Open a second PowerShell terminal at the repository root and run:
 
 ```powershell
 Set-Location frontend
 npm ci
 npm run dev
 ```
+
+To check frontend changes, run `npm run lint` and `npm run build` from `frontend/`. The build runs the TypeScript checks before bundling with Vite.
 
 Vite serves the frontend at http://localhost:5180 and proxies `/api/v1` to the backend. Application settings live in `app/core/config.py`; `.env.example` lists the supported local and Compose settings. A local backend needs `DATABASE_URL` or the PostgreSQL connection values.
 
